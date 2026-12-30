@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Where should 20 ants look for news? Explore shared memory, compare 30 matched runs and try ranking headlines."><title>SWARMIND · News discovery lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#172f2b;font:15px/1.5 system-ui}main,header{max-width:1170px;margin:auto;padding:20px 4%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-block:22px}strong{letter-spacing:2px;font-size:18px}strong i{display:inline-block;background:repeating-linear-gradient(110deg,#006954 0 5px,transparent 5px 8px);width:32px;height:20px;vertical-align:middle}button,input,textarea,select{font:inherit;border-radius:9px;border:1px solid #ced6cf;padding:10px 14px;color:inherit;background:white}button{cursor:pointer;font-weight:600}button:hover{filter:brightness(.94)}nav{gap:3px}nav button{background:none;border:none;font-size:14px}nav .active,.go{background:#075b4c;color:white}main{padding-top:0}.hero{position:relative;overflow:hidden;background:#073d36;color:#fff;padding:36px 4%;border-radius:22px;margin-bottom:22px}.hero canvas{position:absolute;inset:0;width:100%;height:100%}.hero div{position:relative;max-width:62%}h1{font-size:clamp(33px,4vw,54px);line-height:1.06;letter-spacing:-2px;margin:14px 0}h2,h3,p{margin:6px 0 12px}h2{font-size:22px;letter-spacing:-.6px}p,small{color:#536862}.hero p{color:#d5e7df;font-size:16px}.hero small,.tag{font:bold 12px monospace;letter-spacing:1.4px;color:#bef781}.grid{display:grid;grid-template-columns:minmax(245px,31%) 1fr;gap:18px;align-items:start}article,aside,details{background:white;border:1px solid #dce2db;border-radius:17px;padding:22px;min-width:0}aside{display:grid;gap:14px}label{display:grid;gap:5px;font-size:14px;font-weight:600}input,textarea,select{width:100%;min-width:0;font-weight:400;font-size:15px}input[type=range]{accent-color:#08715b;padding:0}textarea{resize:vertical}small{display:block}.tag{color:#08715b}.stats{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}.stats div{flex:1;padding:14px;background:#eff5eb;border-radius:12px;min-width:100px}.stats b{font-size:25px;letter-spacing:-1px}a{color:#075b4c;text-decoration:none}a:hover{text-decoration:underline}.bar{height:12px;background:#edf1ec;border-radius:6px;overflow:hidden}.bar i{display:block;background:#148978;height:100%;border-radius:6px}.line{display:grid;grid-template-columns:minmax(60px,25%) 1fr 66px;align-items:center;gap:10px;margin:11px 0;font:13px monospace}.line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.line b{text-align:right}section{margin-top:20px;overflow-wrap:anywhere}section div{padding:14px 0;border-top:1px solid #e1e8df}section b{font-size:16px}details{margin-top:16px}summary{cursor:pointer;font-weight:bold}footer{padding:24px 0;color:#59716b;font-size:13px}button:disabled{opacity:.6}table{width:100%;text-align:left;border-spacing:0;font-size:14px}td,th{border-bottom:1px solid #eee;padding:9px 3px}[hidden]{display:none!important}@media(max-width:740px){.grid{grid-template-columns:1fr}.hero div{max-width:none}.hero canvas{opacity:.15}.hero{padding:24px}nav button{padding:9px}article,aside{padding:16px}header{gap:14px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#172f2b;font:15px/1.5 system-ui}main,header{max-width:1170px;margin:auto;padding:20px 4%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-block:22px}strong{letter-spacing:2px;font-size:18px}strong i{display:inline-block;background:repeating-linear-gradient(110deg,#006954 0 5px,transparent 5px 8px);width:32px;height:20px;vertical-align:middle}button,input,textarea,select{font:inherit;border-radius:9px;border:1px solid #ced6cf;padding:10px 14px;color:inherit;background:white}button{cursor:pointer;font-weight:600}button:hover{filter:brightness(.94)}nav{gap:3px}nav button{background:none;border:none;font-size:14px}nav .active,.go{background:#075b4c;color:white}main{padding-top:0}.hero{position:relative;overflow:hidden;background:#073d36;color:#fff;padding:36px 4%;border-radius:22px;margin-bottom:22px}.hero canvas{position:absolute;inset:0;width:100%;height:100%}.hero div{position:relative;max-width:62%}h1{font-size:clamp(33px,4vw,54px);line-height:1.06;letter-spacing:-2px;margin:14px 0}h2,h3,p{margin:6px 0 12px}h2{font-size:22px;letter-spacing:-.6px}p,small{color:#536862}.hero p{color:#d5e7df;font-size:16px}.hero small,.tag{font:bold 12px monospace;letter-spacing:1.4px;color:#bef781}.grid{display:grid;grid-template-columns:minmax(245px,31%) 1fr;gap:18px;align-items:start}article,aside,details{background:white;border:1px solid #dce2db;border-radius:17px;padding:22px;min-width:0}aside{display:grid;gap:14px}label{display:grid;gap:5px;font-size:14px;font-weight:600}input,textarea,select{width:100%;min-width:0;font-weight:400;font-size:15px}input[type=range]{accent-color:#08715b;padding:0}textarea{resize:vertical}small{display:block}.tag{color:#08715b}.stats{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}.stats div{flex:1;padding:14px;background:#eff5eb;border-radius:12px;min-width:100px}.stats b{font-size:25px;letter-spacing:-1px}a{color:#075b4c;text-decoration:none}a:hover{text-decoration:underline}.bar{height:12px;background:#edf1ec;border-radius:6px;overflow:hidden}.bar i{display:block;background:#148978;height:100%;border-radius:6px}.line{display:grid;grid-template-columns:minmax(60px,25%) 1fr 66px;align-items:center;gap:10px;margin:11px 0;font:13px monospace}.line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.line b{text-align:right}section{margin-top:20px;overflow-wrap:anywhere}section div{padding:14px 0;border-top:1px solid #e1e8df}section b{font-size:16px}details{margin-top:16px}summary{cursor:pointer;font-weight:bold}footer{padding:24px 0;color:#59716b;font-size:13px}button:disabled{opacity:.6}table{width:100%;text-align:left;border-spacing:0;font-size:14px}td,th{border-bottom:1px solid #eee;padding:9px 3px}[hidden]{display:none!important}@media(max-width:740px){.grid{grid-template-columns:1fr}.hero div{max-width:none}.hero{padding-bottom:105px}.hero canvas{top:auto;height:100px;width:240%;left:-143%}#motion{bottom:2px!important}.hero{padding:24px}nav button{padding:9px}article,aside{padding:16px}header{gap:14px}}
 </style>
 <header><strong><i></i> SWARMIND</strong><nav><button>Story</button><button class=active>Swarm lab</button><button>Live news</button><button>My headlines</button></nav></header>
 <main><style>
@@ -15,9 +15,9 @@ body{background:#f6f7fc;color:#101f39}header,main{max-width:1440px}header{backgr
 <div class=row><button id=play>▶ Play</button><button id=restart>↺ Replay</button></div></div>
 <div class=caption><small>WHAT TO NOTICE</small><p id=notice></p></div>
 <button class=go id=next></button></div>
-<div id=visual><div id=swarmMap><canvas id=screen width=1200 height=1100 aria-label="Simulated agent visits by news source"></canvas><div class=legend><span><b style="color:#344bda">●</b> Reward</span><span><b style="color:#cb551b">●</b> Miss</span><span>Line width = memory</span></div></div>
+<div id=visual><div id=swarmMap><canvas id=screen width=1200 height=1100 aria-label="Simulated agent visits by news source"></canvas><div class=legend><span><b style="color:#344bda">●</b> Reward</span><span><b style="color:#cb551b">●</b> Miss</span><span>Trail width = memory</span></div></div>
 <div id=compare hidden><small>PYTHON BENCHMARK · 30 MATCHED RUNS</small><h2>Four strategies, equal budgets</h2><button id=metric>Success</button> <button id=entropy>Diversity</button><div id=plot></div><p id=reading></p></div></div></div>
-<div class=hero><canvas id=art aria-hidden=true></canvas><div><small>PERSONAL NEWS  /  RESEARCH LAB</small><h1 id=title>How does a swarm<br>find better news?</h1><p id=intro>Give 20 agents a shared memory. Watch which sources they discover and what gets overlooked.</p></div></div>
+<div class=hero><button id=motion style="position:absolute;right:12px;bottom:8px;z-index:2;background:#073d36;color:white;padding:4px 10px;font-size:12px">Pause ants</button><canvas id=art aria-hidden=true></canvas><div><small>PERSONAL NEWS  /  RESEARCH LAB</small><h1 id=title>How does a swarm<br>find better news?</h1><p id=intro>Give 20 agents a shared memory. Watch which sources they discover and what gets overlooked.</p></div></div>
 <div class=grid><aside><h2 id=controls>Experiment settings</h2>
 <div id=live hidden><label>Search Hacker News<input id=query value="artificial intelligence" maxlength=90></label><small>Search terms go to Algolia. Up to 100 matching story submissions, newest first.</small></div>
 <div id=paste hidden><label>One source | headline per line<textarea rows=7 id=items maxlength=50000></textarea></label><small id=sample>Fictional examples. Replace with your own headlines. Up to 500 lines.</small></div>
@@ -38,8 +38,45 @@ body{background:#f6f7fc;color:#101f39}header,main{max-width:1440px}header{backgr
 const $=id=>document.getElementById(id),panel=$('panel'),buttons=[...document.querySelectorAll('nav button')].slice(1),quality=[.1,.3,.8,.2,.95,.4,.65,.15,.75,.5];
 let mode=0,version=0,cache=[],cachedQuery='';
 function rng(s){return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296}}
-function draw(){let c=$('art'),w=c.clientWidth,h=c.clientHeight;c.width=w*2;c.height=h*2;let ctx=c.getContext('2d');ctx.scale(2,2);let rand=rng(89);for(let i=0;i<2800;i++){let t=rand()*6.283,r=rand()**.55,x=w*.814+Math.cos(t)*r*w*.206,y=h*.5+Math.sin(t)*r*h*.66+Math.sin(3*t+r*5)*25;ctx.fillStyle=i%6?'#83d7b48a':'#c4ff86';ctx.beginPath();ctx.arc(x,y,rand()*1.55,0,7);ctx.fill()} }
-window.onresize=draw;draw();
+function ant(c,x,y,angle,phase,ink,scale){
+ c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);
+ c.strokeStyle=c.fillStyle=ink;c.lineCap='round';c.lineJoin='round';c.lineWidth=1.25;
+ for(let side of [-1,1]){
+  for(let k=-1;k<=1;k++){
+   let swing=Math.sin(phase+k*Math.PI)*side;
+   c.beginPath();c.moveTo(k*2,0);c.lineTo(3*k+swing,side*4);c.lineTo(k*6+2*swing,side*(6.7+.7*swing));c.stroke()
+  }
+  c.beginPath();c.moveTo(5,side);c.quadraticCurveTo(8,side*2,9.5,side*(4+.6*Math.sin(phase)));c.stroke()
+ }
+ for(let [u,a,b] of [[-5,4.4,3.35],[0,2.65,2.3],[4.9,2.85,2.7]]){
+  c.beginPath();c.ellipse(u,0,a,b,0,0,Math.PI*2);c.fill()
+ }
+ c.fillStyle='#ffffffaa';c.beginPath();c.ellipse(-5,-1.4,1.9,.55,0,0,7);c.fill();c.restore()
+}
+let heroFrame,heroTime=0,heroLast=0,heroStill=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(now=0){
+ cancelAnimationFrame(heroFrame);
+ let c=$('art'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+ if(typeof now==='number'&&now){heroTime+=Math.min(48,now-heroLast);heroLast=now}
+ if(c.width!==2*w||c.height!==2*h){c.width=2*w;c.height=2*h}
+ let g=c.getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,w,h);
+ for(let j=0;j<3;j++){
+  function point(t){return [w*(.62+.42*t),h*(.19+j*.3+.14*Math.sin(6*t+j*1.4))]}
+  g.beginPath();for(let k=0;k<=100;k++)g.lineTo(...point(k/100));
+  g.strokeStyle='#94dcb66b';g.setLineDash([2,6]);g.lineWidth=1.6;g.stroke();g.setLineDash([]);
+  for(let k=0;k<6;k++){
+   let t=(k/6+j*.09+heroTime/(10500+j*1900))%1;
+   if(j===1)t=1-t;
+   let [x,y]=point(t),[u,v]=point(t+(j===1?-.001:.001));
+   g.globalAlpha=Math.min(1,t*12,(1-t)*12);
+   ant(g,x,y,Math.atan2(v-y,u-x),heroTime*.021+k,['#bdf786','#8ce1d4','#ffca87'][j],1.28);g.globalAlpha=1
+  }
+ }
+ if(!heroStill)heroFrame=requestAnimationFrame(draw)
+}
+window.onresize=()=>draw();
+$('motion').onclick=()=>{heroStill=!heroStill;$('motion').textContent=heroStill?'Play ants':'Pause ants';draw()};
+$('motion').textContent=heroStill?'Play ants':'Pause ants';
 const examples=['Byte | New AI model runs on a laptop','Wire | Rail timetable revised','Lab | Cloud security benchmarks released','Byte | AI chips gain memory','Lab | AI improves cloud monitoring','Wire | City adds new bike routes','Wire | Security review for public Wi-Fi','Byte | New battery design tested','Lab | Security tools for AI teams','Byte | Cloud costs fall','Wire | School term begins','Lab | AI search study published'].join('\n');
 $('items').value=examples;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -96,15 +133,23 @@ let pos=quality.map((_,i)=>[300+207*Math.sin(i*Math.PI/5),275-207*Math.cos(i*Mat
 for(let j=0;j<120;j++)dot(300+252*Math.cos(j*Math.PI/60),275+252*Math.sin(j*Math.PI/60),1.4,'#a5b2dc');
 let max=Math.max(...F.mem);
 pos.forEach(([x,y],i)=>{c.beginPath();c.moveTo(300,275);c.lineTo(x,y);c.strokeStyle='#b3c2ef';c.lineWidth=2+16*F.mem[i]/max;c.stroke()});
-F.moves.forEach(({i,hit},j)=>{let [x,y]=pos[i],t=.31+.54*((f+j*.618)%1);dot(300+(x-300)*t,275+(y-275)*t,5,hit?'#344bda':'#d46525')});
+F.moves.forEach(({i,hit},j)=>{
+ let [x,y]=pos[i],angle=Math.atan2(y-275,x-300);
+ let group=F.moves.map((m,k)=>m.i===i?k:-1).filter(k=>k>=0),rank=group.indexOf(j);
+ let lanes=Math.ceil(group.length/5),lane=rank%lanes;
+ let offset=(lane-(lanes-1)/2)*15;
+ let progress=(f+Math.floor(rank/lanes)/Math.ceil(group.length/lanes)+i*.37)%1;
+ let dist=70+progress*112;
+ ant(c,300+Math.cos(angle)*dist-Math.sin(angle)*offset,275+Math.sin(angle)*dist+Math.cos(angle)*offset,angle,progress*29+j,hit?'#233ac4':'#b4410d',lanes>1?.91:1.05)
+});
 pos.forEach(([x,y],i)=>{let win=F.mem[i]===max;dot(x,y,36,win?'#344bda':'#fff');label('ABCDEFGHIJ'[i],x,y-2,20,win?'white':'#192b55');label(F.counts[i]+'',x,y+18,15,win?'#fff':'#405177')});
 dot(300,275,74,'#11274b');label((F.total/(20*round)*100).toFixed(1)+'%',300,280,33,'white');label('SUCCESS',300,303,12,'#c6d4ff');
 $('clock').value=round+' / 100';$('prob').value=$('chance').value+'%';let leader=F.mem.indexOf(max);
-let msg='Source '+('ABCDEFGHIJ'[leader])+' has the strongest trail and '+F.counts[leader]+' of '+20*round+' visits. '+(page?'The best simulated source is E. Even a good source can miss.':'Numbers count visits. The centre shows the share rewarded across all sources.');
+let msg='Source '+('ABCDEFGHIJ'[leader])+' has the strongest trail and '+F.counts[leader]+' of '+20*round+' visits. '+(page?'The best simulated source is E. Even a good source can miss.':'Each ant shows one visit this round. Numbers count all visits. The centre shows the share rewarded across all sources.');
 if($('notice').textContent!==msg)$('notice').textContent=msg
 }
 let raf;function pause(){cancelAnimationFrame(raf);playing=false;$('play').textContent='▶ Play'}
-function tick(now){if(!playing)return;let dt=Math.min(100,now-lastTime);lastTime=now;frac+=dt/550;if(frac>=1){frac=0;if(+$('scrub').value===100){pause();return}$('scrub').value++}paint(frac);raf=requestAnimationFrame(tick)}
+function tick(now){if(!playing)return;let dt=Math.min(100,now-lastTime);lastTime=now;frac+=dt/1250;if(frac>=1){frac=0;if(+$('scrub').value===100){pause();return}$('scrub').value++}paint(frac);raf=requestAnimationFrame(tick)}
 $('play').onclick=()=>{if(playing)return pause();if(+$('scrub').value===100)$('scrub').value=1;playing=true;lastTime=performance.now();$('play').textContent='Ⅱ Pause';raf=requestAnimationFrame(tick)};
 $('restart').onclick=()=>{pause();$('scrub').value=1;frac=0;paint(0);$('play').click()};
 $('chance').oninput=()=>{pause();trace();paint(0)};$('scrub').oninput=()=>{pause();paint(0)};
@@ -114,6 +159,7 @@ function story(p){pause();page=p;$('story').hidden=false;document.querySelector(
 if(p===2){chart(false);$('notice').textContent='Switch to diversity. More rewards came with fewer visits to less productive sources.'}else{$('scrub').value=p?75:12;trace();paint(.4);if(!reduced)$('play').click()}}
 let paths=['explore','learn','compare','lab','news','headlines'];
 function go(i){if(location.hash==='#'+paths[i])route();else location.hash=paths[i]}
-function route(){let i=Math.max(0,paths.indexOf(location.hash.slice(1)));pause();version++;if(i<3)story(i);else{$('story').hidden=true;document.querySelector('.hero').hidden=document.querySelector('.grid').hidden=false;set(i-3)}window.scrollTo(0,0)}
+function route(){let i=Math.max(0,paths.indexOf(location.hash.slice(1)));pause();cancelAnimationFrame(heroFrame);version++;if(i<3)story(i);else{$('story').hidden=true;document.querySelector('.hero').hidden=document.querySelector('.grid').hidden=false;set(i-3)}window.scrollTo(0,0)}
 steps.forEach((b,i)=>b.onclick=()=>go(i));tabs.forEach((b,i)=>b.onclick=()=>go(i?i+2:0));$('next').onclick=()=>go(page===2?4:page+1);window.onhashchange=route;route()
 </script></html>
+
