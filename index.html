@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Where should 20 ants look for news? Explore shared memory, compare 30 matched runs and try ranking headlines."><title>SWARMIND · News discovery lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#172f2b;font:15px/1.5 system-ui}main,header{max-width:1170px;margin:auto;padding:20px 4%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-block:22px}strong{letter-spacing:2px;font-size:18px}strong i{display:inline-block;background:repeating-linear-gradient(110deg,#006954 0 5px,transparent 5px 8px);width:32px;height:20px;vertical-align:middle}button,input,textarea,select{font:inherit;border-radius:9px;border:1px solid #ced6cf;padding:10px 14px;color:inherit;background:white}button{cursor:pointer;font-weight:600}button:hover{filter:brightness(.94)}nav{gap:3px}nav button{background:none;border:none;font-size:14px}nav .active,.go{background:#075b4c;color:white}main{padding-top:0}.hero{position:relative;overflow:hidden;background:#073d36;color:#fff;padding:36px 4%;border-radius:22px;margin-bottom:22px}.hero canvas{position:absolute;inset:0;width:100%;height:100%}.hero div{position:relative;max-width:62%}h1{font-size:clamp(33px,4vw,54px);line-height:1.06;letter-spacing:-2px;margin:14px 0}h2,h3,p{margin:6px 0 12px}h2{font-size:22px;letter-spacing:-.6px}p,small{color:#536862}.hero p{color:#d5e7df;font-size:16px}.hero small,.tag{font:bold 12px monospace;letter-spacing:1.4px;color:#bef781}.grid{display:grid;grid-template-columns:minmax(245px,31%) 1fr;gap:18px;align-items:start}article,aside,details{background:white;border:1px solid #dce2db;border-radius:17px;padding:22px;min-width:0}aside{display:grid;gap:14px}label{display:grid;gap:5px;font-size:14px;font-weight:600}input,textarea,select{width:100%;min-width:0;font-weight:400;font-size:15px}input[type=range]{accent-color:#08715b;padding:0}textarea{resize:vertical}small{display:block}.tag{color:#08715b}.stats{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}.stats div{flex:1;padding:14px;background:#eff5eb;border-radius:12px;min-width:100px}.stats b{font-size:25px;letter-spacing:-1px}a{color:#075b4c;text-decoration:none}a:hover{text-decoration:underline}.bar{height:12px;background:#edf1ec;border-radius:6px;overflow:hidden}.bar i{display:block;background:#148978;height:100%;border-radius:6px}.line{display:grid;grid-template-columns:minmax(60px,25%) 1fr 66px;align-items:center;gap:10px;margin:11px 0;font:13px monospace}.line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.line b{text-align:right}section{margin-top:20px;overflow-wrap:anywhere}section div{padding:14px 0;border-top:1px solid #e1e8df}section b{font-size:16px}details{margin-top:16px}summary{cursor:pointer;font-weight:bold}footer{padding:24px 0;color:#59716b;font-size:13px}button:disabled{opacity:.6}table{width:100%;text-align:left;border-spacing:0;font-size:14px}td,th{border-bottom:1px solid #eee;padding:9px 3px}[hidden]{display:none!important}@media(max-width:740px){.grid{grid-template-columns:1fr}.hero div{max-width:none}.hero canvas{opacity:.15}.hero{padding:24px}nav button{padding:9px}article,aside{padding:16px}header{gap:14px}}
-</style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#172f2b;font:15px/1.5 system-ui}main,header{max-width:1170px;margin:auto;padding:20px 4%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-block:22px}strong{letter-spacing:2px;font-size:18px}strong i{display:inline-block;background:repeating-linear-gradient(110deg,#006954 0 5px,transparent 5px 8px);width:32px;height:20px;vertical-align:middle}button,input,textarea,select{font:inherit;border-radius:9px;border:1px solid #ced6cf;padding:10px 14px;color:inherit;background:white}button{cursor:pointer;font-weight:600}button:hover{filter:brightness(.94)}nav{gap:3px}nav button{background:none;border:none;font-size:14px}nav .active,.go{background:#075b4c;color:white}main{padding-top:0}.hero{position:relative;overflow:hidden;background:#073d36;color:#fff;padding:36px 4%;border-radius:22px;margin-bottom:22px}.hero canvas{position:absolute;inset:0;width:100%;height:100%}.hero div{position:relative;max-width:62%}h1{font-size:clamp(33px,4vw,54px);line-height:1.06;letter-spacing:-2px;margin:14px 0}h2,h3,p{margin:6px 0 12px}h2{font-size:22px;letter-spacing:-.6px}p,small{color:#536862}.hero p{color:#d5e7df;font-size:16px}.hero small,.tag{font:bold 12px monospace;letter-spacing:1.4px;color:#bef781}.grid{display:grid;grid-template-columns:minmax(245px,31%) 1fr;gap:18px;align-items:start}article,aside,details{background:white;border:1px solid #dce2db;border-radius:17px;padding:22px;min-width:0}aside{display:grid;gap:14px}label{display:grid;gap:5px;font-size:14px;font-weight:600}input,textarea,select{width:100%;min-width:0;font-weight:400;font-size:15px}input[type=range]{accent-color:#08715b;padding:0}textarea{resize:vertical}small{display:block}.tag{color:#08715b}.stats{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}.stats div{flex:1;padding:14px;background:#eff5eb;border-radius:12px;min-width:100px}.stats b{font-size:25px;letter-spacing:-1px}a{color:#075b4c;text-decoration:none}a:hover{text-decoration:underline}.bar{height:12px;background:#edf1ec;border-radius:6px;overflow:hidden}.bar i{display:block;background:#148978;height:100%;border-radius:6px}.line{display:grid;grid-template-columns:minmax(60px,25%) 1fr 66px;align-items:center;gap:10px;margin:11px 0;font:13px monospace}.line span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.line b{text-align:right}section{margin-top:20px;overflow-wrap:anywhere}section div{padding:14px 0;border-top:1px solid #e1e8df}section b{font-size:16px}details{margin-top:16px}summary{cursor:pointer;font-weight:bold}footer{padding:24px 0;color:#59716b;font-size:13px}button:disabled{opacity:.6}table{width:100%;text-align:left;border-spacing:0;font-size:14px}td,th{border-bottom:1px solid #eee;padding:9px 3px}[hidden]{display:none!important}@media(max-width:740px){.grid{grid-template-columns:1fr}.hero div{max-width:none}.hero{padding-bottom:105px}.hero canvas{top:auto;height:100px;width:240%;left:-143%}#motion{bottom:2px!important}.hero{padding:24px}nav button{padding:9px}article,aside{padding:16px}header{gap:14px}}
+.replay{padding:16px;background:#edf2ff;border-radius:14px;margin:14px 0;overflow-wrap:anywhere}#trail{display:block;width:100%;height:156px}#caption{min-height:84px}#seek{padding:0;accent-color:#344bda}#live label{margin-bottom:10px}#live small{margin-bottom:10px}#panel{min-width:0;overflow-wrap:anywhere}.grid{grid-template-columns:minmax(245px,31%) minmax(0,1fr)}@media(max-width:740px){.grid{grid-template-columns:1fr}} </style>
 <header><strong><i></i> SWARMIND</strong><nav><button>Story</button><button class=active>Swarm lab</button><button>Live news</button><button>My headlines</button></nav></header>
 <main><style>
 body{background:#f6f7fc;color:#101f39}header,main{max-width:1440px}header{background:white;border-bottom:1px solid #e2e6ee}strong i{background:repeating-linear-gradient(110deg,#354bea 0 5px,transparent 5px 8px)}button{border-color:#d7deef}nav .active,.go,.chosen{background:#344bda;color:white}#story{background:#e9efff;border-radius:24px;overflow:hidden;margin:20px 0;padding:3.4%;display:grid;grid-template-columns:41% 56%;gap:3%;align-items:center}#story[hidden]{display:none}#story small,.tag{color:#344bda;font-weight:700}#story p{color:#425375}#story h1{font-size:clamp(34px,4.15vw,64px);letter-spacing:-.048em;margin:18px 0}#story h1 em{font-style:normal;color:#344bda}#story input{accent-color:#344bda;padding:0}#story .caption{padding:17px;background:white;border-radius:16px;margin-top:18px;min-height:112px}#story .caption p{margin:4px 0}#story button{font-size:14px;padding:10px 13px}.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}.steps button{flex:1;white-space:nowrap}#screen{width:100%;display:block}#visual{animation:fade .4s ease}#clock{font-variant-numeric:tabular-nums}.track{background:#dce3f7;border-radius:4px;height:24px;margin:6px 0 18px}.track i{display:block;background:#5568d7;height:100%;border-radius:4px;animation:grow .55s ease;transform-origin:left}#compare{padding:6%;background:white;border-radius:22px}#compare button{margin-bottom:16px}#story label{display:flex;justify-content:space-between;margin-top:16px}.legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;color:#405070}#story select{margin-top:8px}#more{display:block;margin-top:20px}.hero{margin-top:18px}#plot{font-variant-numeric:tabular-nums}#story a{color:#344bda}#story .go{margin-top:12px}#story p{font-size:16px}#story .legend b{font-size:17px}#swarmMap{position:relative}#story .row{gap:5px}#story #scrub{width:100%}#story #play{min-width:92px}
@@ -15,11 +15,11 @@ body{background:#f6f7fc;color:#101f39}header,main{max-width:1440px}header{backgr
 <div class=row><button id=play>▶ Play</button><button id=restart>↺ Replay</button></div></div>
 <div class=caption><small>WHAT TO NOTICE</small><p id=notice></p></div>
 <button class=go id=next></button></div>
-<div id=visual><div id=swarmMap><canvas id=screen width=1200 height=1100 aria-label="Simulated agent visits by news source"></canvas><div class=legend><span><b style="color:#344bda">●</b> Reward</span><span><b style="color:#cb551b">●</b> Miss</span><span>Line width = memory</span></div></div>
+<div id=visual><div id=swarmMap><canvas id=screen width=1200 height=1100 aria-label="Simulated agent visits by news source"></canvas><div class=legend><span><b style="color:#344bda">●</b> Reward</span><span><b style="color:#cb551b">●</b> Miss</span><span>Trail width = memory</span></div></div>
 <div id=compare hidden><small>PYTHON BENCHMARK · 30 MATCHED RUNS</small><h2>Four strategies, equal budgets</h2><button id=metric>Success</button> <button id=entropy>Diversity</button><div id=plot></div><p id=reading></p></div></div></div>
-<div class=hero><canvas id=art aria-hidden=true></canvas><div><small>PERSONAL NEWS  /  RESEARCH LAB</small><h1 id=title>How does a swarm<br>find better news?</h1><p id=intro>Give 20 agents a shared memory. Watch which sources they discover and what gets overlooked.</p></div></div>
+<div class=hero><button id=motion style="position:absolute;right:12px;bottom:8px;z-index:2;background:#073d36;color:white;padding:4px 10px;font-size:12px">Pause ants</button><canvas id=art aria-hidden=true></canvas><div><small>PERSONAL NEWS  /  RESEARCH LAB</small><h1 id=title>How does a swarm<br>find better news?</h1><p id=intro>Give 20 agents a shared memory. Watch which sources they discover and what gets overlooked.</p></div></div>
 <div class=grid><aside><h2 id=controls>Experiment settings</h2>
-<div id=live hidden><label>Search Hacker News<input id=query value="artificial intelligence" maxlength=90></label><small>Search terms go to Algolia. Up to 100 matching story submissions, newest first.</small></div>
+<div id=live hidden><label>Search topic<input id=query value="artificial intelligence" maxlength=90></label><small>Queries go to the selected services. DEV uses a topic tag such as python or ai. Up to 100 results per service.</small><label>News feeds<select id=provider><option value=all>Hacker News + DEV</option><option>HN</option><option>DEV</option></select></label><label>Required headline phrase (optional)<input id=region placeholder="e.g. Sri Lanka"></label></div>
 <div id=paste hidden><label>One source | headline per line<textarea rows=7 id=items maxlength=50000></textarea></label><small id=sample>Fictional examples. Replace with your own headlines. Up to 500 lines.</small></div>
 <label id=topics hidden>Interests, comma separated<input id=keys value="AI, cloud, security" maxlength=250></label>
 <label>Selection strategy<select id=strategy><option>Cooperative swarm</option><option>Independent ants</option><option>Single ant</option><option>Random</option></select></label>
@@ -38,27 +38,107 @@ body{background:#f6f7fc;color:#101f39}header,main{max-width:1440px}header{backgr
 const $=id=>document.getElementById(id),panel=$('panel'),buttons=[...document.querySelectorAll('nav button')].slice(1),quality=[.1,.3,.8,.2,.95,.4,.65,.15,.75,.5];
 let mode=0,version=0,cache=[],cachedQuery='';
 function rng(s){return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296}}
-function draw(){let c=$('art'),w=c.clientWidth,h=c.clientHeight;c.width=w*2;c.height=h*2;let ctx=c.getContext('2d');ctx.scale(2,2);let rand=rng(89);for(let i=0;i<2800;i++){let t=rand()*6.283,r=rand()**.55,x=w*.814+Math.cos(t)*r*w*.206,y=h*.5+Math.sin(t)*r*h*.66+Math.sin(3*t+r*5)*25;ctx.fillStyle=i%6?'#83d7b48a':'#c4ff86';ctx.beginPath();ctx.arc(x,y,rand()*1.55,0,7);ctx.fill()} }
-window.onresize=draw;draw();
+function ant(c,x,y,angle,phase,ink,scale){
+ c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);
+ c.strokeStyle=c.fillStyle=ink;c.lineCap='round';c.lineJoin='round';c.lineWidth=1.25;
+ for(let side of [-1,1]){
+  for(let k=-1;k<=1;k++){
+   let swing=Math.sin(phase+k*Math.PI)*side;
+   c.beginPath();c.moveTo(k*2,0);c.lineTo(3*k+swing,side*4);c.lineTo(k*6+2*swing,side*(6.7+.7*swing));c.stroke()
+  }
+  c.beginPath();c.moveTo(5,side);c.quadraticCurveTo(8,side*2,9.5,side*(4+.6*Math.sin(phase)));c.stroke()
+ }
+ for(let [u,a,b] of [[-5,4.4,3.35],[0,2.65,2.3],[4.9,2.85,2.7]]){
+  c.beginPath();c.ellipse(u,0,a,b,0,0,Math.PI*2);c.fill()
+ }
+ c.fillStyle='#ffffffaa';c.beginPath();c.ellipse(-5,-1.4,1.9,.55,0,0,7);c.fill();c.restore()
+}
+let heroFrame,heroTime=0,heroLast=0,heroStill=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(now=0){
+ cancelAnimationFrame(heroFrame);
+ let c=$('art'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+ if(typeof now==='number'&&now){heroTime+=Math.min(48,now-heroLast);heroLast=now}
+ if(c.width!==2*w||c.height!==2*h){c.width=2*w;c.height=2*h}
+ let g=c.getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,w,h);
+ for(let j=0;j<3;j++){
+  function point(t){return [w*(.62+.42*t),h*(.19+j*.3+.14*Math.sin(6*t+j*1.4))]}
+  g.beginPath();for(let k=0;k<=100;k++)g.lineTo(...point(k/100));
+  g.strokeStyle='#94dcb66b';g.setLineDash([2,6]);g.lineWidth=1.6;g.stroke();g.setLineDash([]);
+  for(let k=0;k<6;k++){
+   let t=(k/6+j*.09+heroTime/(10500+j*1900))%1;
+   if(j===1)t=1-t;
+   let [x,y]=point(t),[u,v]=point(t+(j===1?-.001:.001));
+   g.globalAlpha=Math.min(1,t*12,(1-t)*12);
+   ant(g,x,y,Math.atan2(v-y,u-x),heroTime*.021+k,['#bdf786','#8ce1d4','#ffca87'][j],1.28);g.globalAlpha=1
+  }
+ }
+ if(!heroStill)heroFrame=requestAnimationFrame(draw)
+}
+window.onresize=()=>draw();
+$('motion').onclick=()=>{heroStill=!heroStill;$('motion').textContent=heroStill?'Play ants':'Pause ants';draw()};
+$('motion').textContent=heroStill?'Play ants':'Pause ants';
 const examples=['Byte | New AI model runs on a laptop','Wire | Rail timetable revised','Lab | Cloud security benchmarks released','Byte | AI chips gain memory','Lab | AI improves cloud monitoring','Wire | City adds new bike routes','Wire | Security review for public Wi-Fi','Byte | New battery design tested','Lab | Security tools for AI teams','Byte | Cloud costs fall','Wire | School term begins','Lab | AI search study published'].join('\n');
 $('items').value=examples;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function set(i){version++;mode=i;buttons.forEach((b,j)=>b.classList.toggle('active',i===j));for(let id of ['topics','limit'])$(id).hidden=!i;$('budget').hidden=!!i;$('live').hidden=i!==1;$('paste').hidden=i!==2;$('controls').textContent=['Experiment settings','Discover stories','Test your headlines'][i];$('title').innerHTML=['How does a swarm<br>find better news?','Find your next read.','Bring your own news.'][i];$('intro').textContent=['Give 20 agents a shared memory. Watch which sources they discover and what gets overlooked.','Search recent Hacker News submissions, then let the swarm sample publishers using your interests.','See which sources get attention when your own interests guide the search.'][i];$('run').disabled=false;$('run').textContent=['Run experiment ↗','Find stories ↗','Rank headlines ↗'][i];$('hint').textContent=['Simulated sources A–J. Change the seed to test a different run.','Only your search term leaves this page. Interest matching runs locally.','Your headlines stay in this browser tab. Use a budget below your list size to see sampling.'][i];$('count').value=i===2?8:20;draw();if(i===1)panel.innerHTML='<h2>Search by topic</h2><p>Try a broad search like “cloud”, then set narrower interests such as “security, AWS, privacy”. Select Find stories to load current submissions.</p>';else run()}
+function set(i){version++;mode=i;buttons.forEach((b,j)=>b.classList.toggle('active',i===j));for(let id of ['topics','limit'])$(id).hidden=!i;$('budget').hidden=!!i;$('live').hidden=i!==1;$('paste').hidden=i!==2;$('controls').textContent=['Experiment settings','Discover stories','Test your headlines'][i];$('title').innerHTML=['How does a swarm<br>find better news?','Find your next read.','Bring your own news.'][i];$('intro').textContent=['Give 20 agents a shared memory. Watch which sources they discover and what gets overlooked.','Search recent technology stories, then let the swarm sample publishers using your interests.','See which sources get attention when your own interests guide the search.'][i];$('run').disabled=false;$('run').textContent=['Run experiment ↗','Find stories ↗','Rank headlines ↗'][i];$('hint').textContent=['Simulated sources A–J. Change the seed to test a different run.','Search terms go to external providers. Interest matching runs locally.','Your headlines stay in this browser tab. Use a budget below your list size to see sampling.'][i];$('count').value=i===2?8:20;draw();if(i===1)panel.innerHTML='<h2>Watch the ants build your reading list</h2><p>Try a broad search like “cloud”, then set narrower interests such as “security, AWS, privacy”. Select Find stories to load headlines, then watch the selection replay.</p>';else run()}
 buttons.forEach((b,i)=>b.onclick=()=>set(i));
 $('explore').oninput=()=>$('pct').value=$('explore').value+'%';$('strategy').onchange=()=>$('exp').hidden=$('strategy').selectedIndex===3;
 $('reset').onclick=()=>{$('seed').value=1000;$('strategy').selectedIndex=0;$('strategy').onchange();$('explore').value=10;$('explore').oninput();$('visits').value=2000;set(mode)};
 $('items').oninput=()=>$('sample').textContent='Up to 500 lines. Duplicate headlines are removed.';
 function parse(text){return text.split(/\r?\n/).filter(x=>x.trim()).map(x=>{let k=x.indexOf('|');if(k<1||!x.slice(0,k).trim()||!x.slice(k+1).trim())throw Error('Use Source | Headline on each line.');return {source:x.slice(0,k).trim(),title:x.slice(k+1).trim()}})}
-async function news(){let q=$('query').value.trim();if(!q)throw Error('Enter a search topic.');if(cachedQuery===q&&cache.length)return cache;
-try{let res=await fetch('https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&query='+encodeURIComponent(q),{signal:AbortSignal.timeout(12000),referrerPolicy:'no-referrer'});if(!res.ok)throw Error();let data=await res.json();cache=[];for(let hit of data.hits){try{let u=new URL(hit.url);if(!hit.title||!['https:','http:'].includes(u.protocol))continue;cache.push({title:hit.title,source:u.hostname.replace(/^www\./,''),url:u.href,date:hit.created_at.slice(0,10)})}catch{}}cachedQuery=q;return cache}catch{throw Error('Live search unavailable. Retry, or use My headlines to test a pasted list.')}}
+async function news(){
+ let q=$('query').value.trim(),provider=$('provider').value,key=provider+':'+q;if(!q)throw Error('Enter a topic');
+ if(key===cachedQuery&&cache.length)return cache;
+ let list=[],failed=[];
+ async function get(name,url){
+ try{let res=await fetch(url,{signal:AbortSignal.timeout(12000),referrerPolicy:'no-referrer'});if(!res.ok)throw Error();
+ let json=await res.json();for(let x of name==='DEV'?json:json.hits){try{let u=new URL(x.url);if(!x.title||!['http:','https:'].includes(u.protocol))continue;list.push({title:x.title,source:u.hostname.replace(/^www\./,''),url:u.href,date:(x.published_at||x.created_at).slice(0,10),via:name})}catch{}}}catch{failed.push(name)}}
+ let jobs=[];
+ if(provider!=='DEV')jobs.push(get('HN','https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&query='+encodeURIComponent(q)));
+ if(provider!=="HN"&&/[a-z0-9]/i.test(q))jobs.push(get('DEV','https://dev.to/api/articles?per_page=100&tag='+encodeURIComponent(q.toLowerCase().replace(/[^a-z0-9]/g,''))));
+ await Promise.all(jobs);if(!list.length)throw Error('No stories returned. '+(failed.length?'Unavailable: '+failed.join(', ')+'. ':'')+'Try a different topic or My headlines.');
+ list.sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));list.warning=failed.length?'Unavailable: '+failed.join(', '):'';cache=list;cachedQuery=key;return list
+}
+let flight;
+function replay(data,token){
+ let el=document.createElement('div');el.className='replay';panel.querySelector('.stats').after(el);
+ el.innerHTML='<div class=row><b>Discovery replay</b><button id=toggle></button></div><small>Actual selection order from this search. Blue = match, orange = miss.</small><canvas id=trail></canvas><div id=caption></div><input type=range min=1 value=1 id=seek aria-label="Selected headline"><div class=row><small id=counter></small><button id=end>Show all</button></div>';
+ let index=0,moving=!reduced,start=0,canvas=$('trail'),seek=$('seek'),toggle=$('toggle'),ctx=canvas.getContext('2d'),cards=[...panel.querySelectorAll('section>div')];
+ seek.max=data.length;
+ function show(){
+ let x=data[index];seek.value=index+1;toggle.textContent=moving?'Pause':index===data.length-1?'Replay':'Play';
+ $('counter').textContent=(index+1)+' / '+data.length+' inspected · '+data.slice(0,index+1).filter(r=>r.matches.length).length+' matched';
+ $('caption').innerHTML='<small>'+esc(x.kind)+' · '+esc(x.source)+'</small><b>'+esc(x.title)+'</b><small>'+esc(x.matches.join(' · ')||'No interest matched')+'</small>';
+ cards.forEach(c=>c.hidden=+c.dataset.order>index)
+ }
+ function drawPath(t){
+ let w=canvas.clientWidth;if(!w)return;
+ if(canvas.width!==w*2){canvas.width=w*2;canvas.height=312}
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,156);
+ let end=w-35;
+ for(let j=0;j<3;j++){
+ let item=data[index+j-1];if(!item)continue;
+ let y=27+j*51,color=item.matches.length?'#314fd2':'#b94a19';
+ ctx.globalAlpha=j===1?1:.42;ctx.lineWidth=2;ctx.strokeStyle=color;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(28,78);ctx.lineTo(end-8,y);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle=color;ctx.beginPath();ctx.arc(end,y,9,0,7);ctx.fill();ctx.fillStyle='#102849';ctx.font='bold 12px system-ui';ctx.fillText(item.source,w*.48,y-11,w*.42);
+ if(j===1)ant(ctx,32+(end-52)*t,78,0,t*27,color,1.7)}
+ ctx.globalAlpha=1;ctx.fillStyle='#12294d';ctx.beginPath();ctx.arc(20,78,18,0,7);ctx.fill();ctx.fillStyle='white';ctx.fillText(data[index].agent,12,82)
+ }
+ function frame(now){if(!moving||version!==token)return;if(!start)start=now;let t=(now-start)/800;drawPath(Math.min(1,t));if(t>=1){if(index===data.length-1)moving=false;else index++;start=0;show()}if(moving)flight=requestAnimationFrame(frame)}
+ function sync(){cancelAnimationFrame(flight);start=0;show();drawPath(.55);if(moving)flight=requestAnimationFrame(frame)}
+ toggle.onclick=()=>{if(!moving&&index===data.length-1)index=0;moving=!moving;sync()};
+ seek.oninput=()=>{moving=false;index=+seek.value-1;sync()};
+ $('end').onclick=()=>{moving=false;index=data.length-1;sync()};
+ if(!moving)index=data.length-1;sync()
+}
 function simulate(rows,terms){
 let n=+($('seed').value),type=$('strategy').selectedIndex,eps=+$('explore').value/100,world=rng(n),agents=Array.from({length:20},(_,j)=>rng(n+10007*(j+1))),pool=new Map,seen=new Set;
 for(let row of rows){let key=row.title.toLowerCase();if(seen.has(key))continue;seen.add(key);if(!pool.has(row.source))pool.set(row.source,[]);pool.get(row.source).push(row)}
 let names=mode?[...pool.keys()]:Array.from('ABCDEFGHIJ'),size=names.length,mem=Array.from({length:type===1?20:1},()=>names.map(()=>1)),counts=names.map(()=>0),hits=0,stories=[],total=mode?Math.min(seen.size,+$('count').value):+$('visits').value;
-if(!total)throw Error('No linked stories found. Try a broader topic or add headlines.');
+if(!total)throw Error('No headlines matched. Clear the required phrase, broaden the topic or add headlines.');
 for(let k=0;k<total;k++){
 let j=type>=2?0:k%20,r=agents[j],m=mem[type===1?j:0],ids=names.map((_,i)=>i).filter(i=>!mode||pool.get(names[i]).length),uniform=type===3||r()<eps,weight=i=>uniform?1:m[i],v=r()*ids.reduce((a,i)=>a+weight(i),0),i=ids.find(i=>(v-=weight(i))<0)??ids.at(-1),hit;
-if(mode){let row=pool.get(names[i]).shift(),words=norm(row.title);let matches=terms.filter(t=>(' '+words+' ').includes(' '+t+' '));stories.push({...row,matches});hit=+!!matches.length}else hit=+(world()<quality[i]);
+if(mode){let row=pool.get(names[i]).shift(),words=norm(row.title);let matches=terms.filter(t=>(' '+words+' ').includes(' '+t+' '));stories.push({...row,matches,order:k,agent:type===3?'R':String(j+1).padStart(2,'0'),kind:type===3?'Random':('Ant '+(j+1)+(uniform?' · Exploring':' · Following memory'))});hit=+!!matches.length}else hit=+(world()<quality[i]);
 counts[i]++;hits+=hit;m[i]+=hit;if(k%20===19)mem.forEach(a=>a.forEach((x,i)=>a[i]=x*.9))
 }
 let d=size>1?counts.reduce((a,x)=>x?a-x/total*Math.log(x/total):a,0)/Math.log(size):0;
@@ -68,11 +148,11 @@ async function run(){let token=++version;try{
 if(!$('seed').value||!$('seed').checkValidity()||mode&&(!$('count').value||!$('count').checkValidity()))throw Error('Use a whole seed from 1 to 999999 and a budget of 1 to 500.');
 let terms=[...new Set($('keys').value.split(',').map(norm).filter(Boolean))];if(mode&&!terms.length)throw Error('Add at least one interest.');
 panel.textContent='Checking sources…';let rows=mode===1?await news():mode===2?parse($('items').value):[];if(token!==version)return;if(rows.length>500)throw Error('Please use 500 headlines or fewer.');
-let {names,counts,hits,total,d,stories,available}=simulate(rows,terms),rank=names.map((name,i)=>({name,n:counts[i]})).sort((a,b)=>b.n-a.n),rate=(100*hits/total).toFixed(1);
-panel.innerHTML='<div class=tag>'+ (mode===1?'HACKER NEWS · SUBMISSION DATES':mode===2?'LOCAL HEADLINES':'SIMULATED SOURCES')+'</div><h2>'+$('strategy').value+'</h2><small>'+ (mode?total+' of '+available+' unique headlines inspected':total+' visits · seed '+$('seed').value)+' · '+($('strategy').selectedIndex===3?'uniform':$('explore').value+'% exploration')+'</small><div class=stats>'+[[rate+'%',mode?'Match rate':'Success rate'],[hits,mode?'Matches':'Rewards'],[d.toFixed(3),'Diversity']].map(([a,b])=>'<div><b>'+a+'</b><small>'+b+'</small></div>').join('')+'</div>'+
-(mode?'<h3>Reading list</h3><p>Ranked by matching interests. A match does not establish accuracy.</p><section>'+stories.sort((a,b)=>b.matches.length-a.matches.length).map(x=>'<div><small>'+esc(x.source)+' '+(x.date||'')+'</small><b>'+(x.url?'<a target=_blank rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.title)+' ↗</a>':esc(x.title))+'</b><small>'+esc(x.matches.join(' · ')||'No keyword match')+'</small></div>').join('')+'</section>':'')+
+let warning=rows.warning;if(mode===1&&norm($('region').value))rows=rows.filter(x=>(' '+norm(x.title)+' ').includes(' '+norm($('region').value)+' '));let {names,counts,hits,total,d,stories,available}=simulate(rows,terms),rank=names.map((name,i)=>({name,n:counts[i]})).sort((a,b)=>b.n-a.n),rate=(100*hits/total).toFixed(1);
+panel.innerHTML='<div class=tag>'+ (mode===1?'TECH NEWS · SUBMISSION OR PUBLICATION DATE':mode===2?'LOCAL HEADLINES':'SIMULATED SOURCES')+'</div><h2>'+$('strategy').value+'</h2><small>'+ (mode?total+' of '+available+' unique headlines inspected':total+' visits · seed '+$('seed').value)+' · '+($('strategy').selectedIndex===3?'uniform':$('explore').value+'% exploration')+'</small><div class=stats>'+[[rate+'%',mode?'Match rate':'Success rate'],[hits,mode?'Matches':'Rewards'],[d.toFixed(3),'Diversity']].map(([a,b])=>'<div><b>'+a+'</b><small>'+b+'</small></div>').join('')+'</div>'+
+(mode?'<h3>Reading list</h3><p>Ranked by matching interests. A match does not establish accuracy.</p><section>'+[...stories].sort((a,b)=>b.matches.length-a.matches.length).map(x=>'<div data-order='+x.order+'><small>'+esc(x.via||'')+' '+esc(x.source)+' '+(x.date||'')+'</small><b>'+(x.url?'<a target=_blank rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.title)+' ↗</a>':esc(x.title))+'</b><small>'+esc(x.matches.join(' · ')||'No keyword match')+'</small></div>').join('')+'</section>':'')+
 '<h3>Where visits went</h3>'+rank.filter(x=>x.n).map(x=>'<div class=line><span title="'+esc(x.name)+'">'+esc(x.name)+'</span><div class=bar><i style="width:'+x.n/total*100+'%"></i></div><b>'+(x.n/total*100).toFixed(1)+'%</b></div>').join('')+'<p>'+rank.filter(x=>x.n).length+' of '+names.length+' sources visited. '+(mode?'':'Try Random with the same seed and compare source diversity.')+'</p>';
-if(mode===1){let b=document.createElement('button');b.textContent='Refresh live search';b.onclick=()=>{cache=[];run()};panel.prepend(b)}
+if(mode){replay(stories,token);if(warning)panel.prepend(document.createTextNode(warning))}if(mode===1){let b=document.createElement('button');b.textContent='Refresh live search';b.onclick=()=>{cache=[];run()};panel.prepend(b)}
 }catch(e){if(token===version)panel.textContent=e.message}}
 $('run').onclick=run;
 $('download').onclick=()=>{let doc=document.documentElement.cloneNode(true);doc.querySelector('#play').textContent='▶ Play';doc.querySelector('#panel').textContent='';doc.querySelector('#items').textContent='';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='SWARMIND.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
@@ -96,15 +176,23 @@ let pos=quality.map((_,i)=>[300+207*Math.sin(i*Math.PI/5),275-207*Math.cos(i*Mat
 for(let j=0;j<120;j++)dot(300+252*Math.cos(j*Math.PI/60),275+252*Math.sin(j*Math.PI/60),1.4,'#a5b2dc');
 let max=Math.max(...F.mem);
 pos.forEach(([x,y],i)=>{c.beginPath();c.moveTo(300,275);c.lineTo(x,y);c.strokeStyle='#b3c2ef';c.lineWidth=2+16*F.mem[i]/max;c.stroke()});
-F.moves.forEach(({i,hit},j)=>{let [x,y]=pos[i],t=.31+.54*((f+j*.618)%1);dot(300+(x-300)*t,275+(y-275)*t,5,hit?'#344bda':'#d46525')});
+F.moves.forEach(({i,hit},j)=>{
+ let [x,y]=pos[i],angle=Math.atan2(y-275,x-300);
+ let group=F.moves.map((m,k)=>m.i===i?k:-1).filter(k=>k>=0),rank=group.indexOf(j);
+ let lanes=Math.ceil(group.length/5),lane=rank%lanes;
+ let offset=(lane-(lanes-1)/2)*15;
+ let progress=(f+Math.floor(rank/lanes)/Math.ceil(group.length/lanes)+i*.37)%1;
+ let dist=70+progress*112;
+ ant(c,300+Math.cos(angle)*dist-Math.sin(angle)*offset,275+Math.sin(angle)*dist+Math.cos(angle)*offset,angle,progress*29+j,hit?'#233ac4':'#b4410d',lanes>1?.91:1.05)
+});
 pos.forEach(([x,y],i)=>{let win=F.mem[i]===max;dot(x,y,36,win?'#344bda':'#fff');label('ABCDEFGHIJ'[i],x,y-2,20,win?'white':'#192b55');label(F.counts[i]+'',x,y+18,15,win?'#fff':'#405177')});
 dot(300,275,74,'#11274b');label((F.total/(20*round)*100).toFixed(1)+'%',300,280,33,'white');label('SUCCESS',300,303,12,'#c6d4ff');
 $('clock').value=round+' / 100';$('prob').value=$('chance').value+'%';let leader=F.mem.indexOf(max);
-let msg='Source '+('ABCDEFGHIJ'[leader])+' has the strongest trail and '+F.counts[leader]+' of '+20*round+' visits. '+(page?'The best simulated source is E. Even a good source can miss.':'Numbers count visits. The centre shows the share rewarded across all sources.');
+let msg='Source '+('ABCDEFGHIJ'[leader])+' has the strongest trail and '+F.counts[leader]+' of '+20*round+' visits. '+(page?'The best simulated source is E. Even a good source can miss.':'Each ant shows one visit this round. Numbers count all visits. The centre shows the share rewarded across all sources.');
 if($('notice').textContent!==msg)$('notice').textContent=msg
 }
 let raf;function pause(){cancelAnimationFrame(raf);playing=false;$('play').textContent='▶ Play'}
-function tick(now){if(!playing)return;let dt=Math.min(100,now-lastTime);lastTime=now;frac+=dt/550;if(frac>=1){frac=0;if(+$('scrub').value===100){pause();return}$('scrub').value++}paint(frac);raf=requestAnimationFrame(tick)}
+function tick(now){if(!playing)return;let dt=Math.min(100,now-lastTime);lastTime=now;frac+=dt/1250;if(frac>=1){frac=0;if(+$('scrub').value===100){pause();return}$('scrub').value++}paint(frac);raf=requestAnimationFrame(tick)}
 $('play').onclick=()=>{if(playing)return pause();if(+$('scrub').value===100)$('scrub').value=1;playing=true;lastTime=performance.now();$('play').textContent='Ⅱ Pause';raf=requestAnimationFrame(tick)};
 $('restart').onclick=()=>{pause();$('scrub').value=1;frac=0;paint(0);$('play').click()};
 $('chance').oninput=()=>{pause();trace();paint(0)};$('scrub').oninput=()=>{pause();paint(0)};
@@ -114,6 +202,7 @@ function story(p){pause();page=p;$('story').hidden=false;document.querySelector(
 if(p===2){chart(false);$('notice').textContent='Switch to diversity. More rewards came with fewer visits to less productive sources.'}else{$('scrub').value=p?75:12;trace();paint(.4);if(!reduced)$('play').click()}}
 let paths=['explore','learn','compare','lab','news','headlines'];
 function go(i){if(location.hash==='#'+paths[i])route();else location.hash=paths[i]}
-function route(){let i=Math.max(0,paths.indexOf(location.hash.slice(1)));pause();version++;if(i<3)story(i);else{$('story').hidden=true;document.querySelector('.hero').hidden=document.querySelector('.grid').hidden=false;set(i-3)}window.scrollTo(0,0)}
+function route(){let i=location.hash?Math.max(0,paths.indexOf(location.hash.slice(1))):4;pause();cancelAnimationFrame(heroFrame);version++;if(i<3)story(i);else{$('story').hidden=true;document.querySelector('.hero').hidden=document.querySelector('.grid').hidden=false;set(i-3)}window.scrollTo(0,0)}
 steps.forEach((b,i)=>b.onclick=()=>go(i));tabs.forEach((b,i)=>b.onclick=()=>go(i?i+2:0));$('next').onclick=()=>go(page===2?4:page+1);window.onhashchange=route;route()
 </script></html>
+
